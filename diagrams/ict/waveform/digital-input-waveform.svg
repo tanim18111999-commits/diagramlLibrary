@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 288" width="330" height="288" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">চিত্র-১: Digital Input Signal Waveforms (A, B, C)</title>
+  <desc id="diagram-desc">Three digital timing waveforms labeled A, B, and C across four equal time intervals: A = 0, 1, 1, 0; B = 1, 0, 0, 1; C = 0, 1, 0, 1; with caption চিত্র-১ below.</desc>
+
+  <style>
+    .signal-label {
+      font-family: 'Tinos', 'Times New Roman', Times, 'Liberation Serif', Georgia, serif;
+      font-size: 26px;
+      font-weight: 400;
+      fill: #000000;
+      text-anchor: end;
+      dominant-baseline: central;
+    }
+    .waveform-line {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2.8;
+      stroke-linecap: butt;
+      stroke-linejoin: miter;
+    }
+    .figure-caption {
+      font-family: 'Noto Serif Bengali', 'Tiro Bangla', 'SolaimanLipi', 'Kalpurush', 'Vrinda', 'Bangla Sangam MN', serif;
+      font-size: 26px;
+      font-weight: 700;
+      fill: #000000;
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Signal A: 0, 1, 1, 0 -->
+  <g id="signal-a">
+    <text class="signal-label" x="59" y="36">A =</text>
+    <path class="waveform-line" d="M 68 20 V 67 H 128 V 20 H 248 V 67 H 308 V 20" />
+  </g>
+
+  <!-- Signal B: 1, 0, 0, 1 -->
+  <g id="signal-b">
+    <text class="signal-label" x="58" y="113">B =</text>
+    <path class="waveform-line" d="M 68 139 V 87 H 128 V 139 H 248 V 87 H 308 V 139" />
+  </g>
+
+  <!-- Signal C: 0, 1, 0, 1 -->
+  <g id="signal-c">
+    <text class="signal-label" x="58" y="209">C =</text>
+    <path class="waveform-line" d="M 68 185 V 232 H 128 V 185 H 188 V 232 H 248 V 185 H 308 V 232" />
+  </g>
+
+  <!-- Caption -->
+  <text id="caption" class="figure-caption" x="138" y="266">চিত্র-১</text>
+</svg>
