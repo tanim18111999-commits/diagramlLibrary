@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 268" width="380" height="268" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">চিত্র-২: Combinational Logic Circuit</title>
+  <desc id="diagram-desc">A three-input (A, B, C) combinational logic circuit with five logic gates producing output Q = (A AND B) OR ((B OR C) AND (B AND C)), with caption চিত্র-২ below.</desc>
+
+  <style>
+    .terminal-label {
+      font-family: 'DejaVu Sans', Arial, Helvetica, sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      fill: #000000;
+      dominant-baseline: central;
+    }
+    .input-label {
+      text-anchor: end;
+    }
+    .output-label {
+      text-anchor: start;
+    }
+    .wire {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .gate {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .junction {
+      fill: #000000;
+      stroke: none;
+    }
+    .figure-caption {
+      font-family: 'Noto Serif Bengali', 'Tiro Bangla', 'SolaimanLipi', 'Kalpurush', 'Vrinda', 'Bangla Sangam MN', serif;
+      font-size: 24px;
+      font-weight: 700;
+      fill: #000000;
+    }
+    .caption-hyphen {
+      font-family: 'DejaVu Serif', 'Times New Roman', serif;
+    }
+  </style>
+
+  <!-- Input Labels -->
+  <g id="inputs">
+    <text class="terminal-label input-label" x="26" y="34">A</text>
+    <text class="terminal-label input-label" x="26" y="62">B</text>
+    <text class="terminal-label input-label" x="26" y="128">C</text>
+  </g>
+
+  <!-- Connecting Wires -->
+  <g id="wires">
+    <!-- Input A to Gate 1 (top-left AND) upper input -->
+    <path class="wire" d="M 34 34 H 96" />
+
+    <!-- Input B to Gate 1 (top-left AND) lower input -->
+    <path class="wire" d="M 34 62 H 96" />
+
+    <!-- Branch from B (right dot) down to Gate 2 (middle-left OR) upper input -->
+    <path class="wire" d="M 80 62 V 106 H 102" />
+
+    <!-- Input C to Gate 2 (middle-left OR) lower input -->
+    <path class="wire" d="M 34 128 H 102" />
+
+    <!-- Branch from C down to Gate 3 (bottom-left AND) upper input -->
+    <path class="wire" d="M 80 128 V 176 H 96" />
+
+    <!-- Branch from B (left dot) down, jumping over C, to Gate 3 (bottom-left AND) lower input -->
+    <path class="wire" d="M 58 62 V 121 A 7 7 0 0 1 58 135 V 204 H 96" />
+
+    <!-- Gate 1 (top-left AND) output to Gate 5 (top-right OR) upper input -->
+    <path class="wire" d="M 148 48 H 278" />
+
+    <!-- Gate 2 (middle-left OR) output to Gate 4 (middle-right AND) upper input -->
+    <path class="wire" d="M 152 118 H 166 V 140 H 186" />
+
+    <!-- Gate 3 (bottom-left AND) output to Gate 4 (middle-right AND) lower input -->
+    <path class="wire" d="M 148 190 H 166 V 168 H 186" />
+
+    <!-- Gate 4 (middle-right AND) output to Gate 5 (top-right OR) lower input -->
+    <path class="wire" d="M 238 154 H 258 V 72 H 278" />
+
+    <!-- Gate 5 (top-right OR) output to Q -->
+    <path class="wire" d="M 328 60 H 346" />
+  </g>
+
+  <!-- Junction Dots -->
+  <g id="junctions">
+    <circle class="junction" cx="58" cy="62" r="4" />
+    <circle class="junction" cx="80" cy="62" r="4" />
+    <circle class="junction" cx="80" cy="128" r="4" />
+  </g>
+
+  <!-- Logic Gates -->
+  <g id="gates">
+    <!-- Gate 1: Top-left AND gate (A AND B) -->
+    <path id="gate-and-1" class="gate" d="M 96 22 H 122 A 26 26 0 0 1 122 74 H 96 Z" />
+
+    <!-- Gate 2: Middle-left OR gate (B OR C) -->
+    <path id="gate-or-1" class="gate" d="M 96 94 Q 134 94 152 118 Q 134 142 96 142 Q 112 118 96 94 Z" />
+
+    <!-- Gate 3: Bottom-left AND gate (B AND C) -->
+    <path id="gate-and-2" class="gate" d="M 96 164 H 122 A 26 26 0 0 1 122 216 H 96 Z" />
+
+    <!-- Gate 4: Middle-right AND gate ((B OR C) AND (B AND C)) -->
+    <path id="gate-and-3" class="gate" d="M 186 128 H 212 A 26 26 0 0 1 212 180 H 186 Z" />
+
+    <!-- Gate 5: Top-right OR gate (Output Q) -->
+    <path id="gate-or-2" class="gate" d="M 272 36 Q 310 36 328 60 Q 310 84 272 84 Q 288 60 272 36 Z" />
+  </g>
+
+  <!-- Output Label -->
+  <g id="output">
+    <text class="terminal-label output-label" x="353" y="60">Q</text>
+  </g>
+
+  <!-- Caption -->
+  <g id="caption">
+    <text class="figure-caption" x="182" y="250" text-anchor="end">চিত্র</text>
+    <text class="figure-caption caption-hyphen" x="188" y="249" text-anchor="middle">-</text>
+    <text class="figure-caption" x="194" y="250" text-anchor="start">২</text>
+  </g>
+</svg>
