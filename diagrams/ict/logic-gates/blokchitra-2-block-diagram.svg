@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 280" width="500" height="280" role="img" aria-labelledby="diagram-title diagram-desc" shape-rendering="geometricPrecision">
+  <title id="diagram-title">ব্লকচিত্র: ২ — Block Diagram</title>
+  <desc id="diagram-desc">Block diagram redrawn from the reference photo (ব্লকচিত্র: ২). A rectangular block with three inputs A, B, C on the left and two outputs S, Count on the right.</desc>
+
+  <style>
+    .line {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 3.1;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+    .label-en {
+      fill: #000000;
+      font-family: "Times New Roman", "Liberation Serif", "DejaVu Serif", serif;
+      font-size: 24px;
+      font-weight: normal;
+    }
+    .label-bn {
+      fill: #000000;
+      font-family: "Noto Sans Bengali", "Noto Serif Bengali", "Kalpurush", "SolaimanLipi", sans-serif;
+      font-size: 22px;
+      font-weight: normal;
+    }
+  </style>
+
+  <!-- Main block -->
+  <rect id="main-block" class="line" x="155" y="25" width="190" height="190"/>
+
+  <!-- Input wires (left) -->
+  <g id="input-wires" class="line">
+    <path id="wire-a" d="M 105 55 H 155"/>
+    <path id="wire-b" d="M 105 120 H 155"/>
+    <path id="wire-c" d="M 105 185 H 155"/>
+  </g>
+
+  <!-- Output wires (right) -->
+  <g id="output-wires" class="line">
+    <path id="wire-s" d="M 345 65 H 395"/>
+    <path id="wire-count" d="M 345 145 H 395"/>
+  </g>
+
+  <!-- Input labels -->
+  <text id="label-a" class="label-en" x="96" y="63" text-anchor="end">A</text>
+  <text id="label-b" class="label-en" x="96" y="128" text-anchor="end">B</text>
+  <text id="label-c" class="label-en" x="96" y="193" text-anchor="end">C</text>
+
+  <!-- Output labels -->
+  <text id="label-s" class="label-en" x="404" y="73" text-anchor="start">S</text>
+  <text id="label-count" class="label-en" x="404" y="153" text-anchor="start">Count</text>
+
+  <!-- Caption -->
+  <text id="caption" class="label-bn" x="250" y="254" text-anchor="middle">ব্লকচিত্র: ২</text>
+</svg>
