@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" width="680" height="370" role="img" aria-labelledby="diagram-title diagram-desc" shape-rendering="geometricPrecision">
+  <title id="diagram-title">চিত্র-১: Logic Circuit</title>
+  <desc id="diagram-desc">A clean logic circuit with inputs A, B and C. One OR gate combines A and B, a second OR gate combines B and C, and an AND gate combines the two OR outputs to produce X = (A + B)(B + C). The Bengali caption চিত্র-১ appears below.</desc>
+
+  <style>
+    .terminal-label {
+      font-family: 'DejaVu Sans', Arial, Helvetica, sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      fill: #000000;
+      dominant-baseline: central;
+    }
+    .input-label {
+      text-anchor: end;
+    }
+    .output-label {
+      text-anchor: start;
+    }
+    .wire {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .gate {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .junction {
+      fill: #000000;
+      stroke: none;
+    }
+    .figure-caption {
+      font-family: 'Noto Serif Bengali', 'Tiro Bangla', 'SolaimanLipi', 'Kalpurush', 'Vrinda', 'Bangla Sangam MN', serif;
+      font-size: 24px;
+      font-weight: 700;
+      fill: #000000;
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Input labels -->
+  <g id="inputs">
+    <text class="terminal-label input-label" x="34" y="80">A</text>
+    <text class="terminal-label input-label" x="34" y="170">B</text>
+    <text class="terminal-label input-label" x="34" y="260">C</text>
+  </g>
+
+  <!-- Connecting wires -->
+  <g id="wires">
+    <!-- A to the upper input of the first OR gate -->
+    <path class="wire" d="M 52 80 H 193"/>
+
+    <!-- B branches to one input of each OR gate -->
+    <path class="wire" d="M 52 170 H 110 V 120 H 193"/>
+    <path class="wire" d="M 110 170 V 220 H 193"/>
+
+    <!-- C to the lower input of the second OR gate -->
+    <path class="wire" d="M 52 260 H 193"/>
+
+    <!-- First OR output to the upper AND input -->
+    <path class="wire" d="M 300 100 H 355 V 140 H 410"/>
+
+    <!-- Second OR output to the lower AND input -->
+    <path class="wire" d="M 300 240 H 355 V 200 H 410"/>
+
+    <!-- AND output to X -->
+    <path class="wire" d="M 535 170 H 606"/>
+  </g>
+
+  <!-- Junction dot for the B branch -->
+  <g id="junctions">
+    <circle class="junction" cx="110" cy="170" r="4"/>
+  </g>
+
+  <!-- Standard logic-gate symbols -->
+  <g id="gates">
+    <!-- OR gate: A + B -->
+    <path id="gate-or-ab" class="gate" d="M 180 50 Q 240 50 300 100 Q 240 150 180 150 Q 210 100 180 50 Z"/>
+
+    <!-- OR gate: B + C -->
+    <path id="gate-or-bc" class="gate" d="M 180 190 Q 240 190 300 240 Q 240 290 180 290 Q 210 240 180 190 Z"/>
+
+    <!-- AND gate: (A + B)(B + C) -->
+    <path id="gate-and-output" class="gate" d="M 410 105 H 470 A 65 65 0 0 1 470 235 H 410 Z"/>
+  </g>
+
+  <!-- Output label -->
+  <g id="output">
+    <text class="terminal-label output-label" x="620" y="170">X</text>
+  </g>
+
+  <!-- Figure caption -->
+  <g id="caption">
+    <text class="figure-caption" x="340" y="345">চিত্র-১</text>
+  </g>
+</svg>
