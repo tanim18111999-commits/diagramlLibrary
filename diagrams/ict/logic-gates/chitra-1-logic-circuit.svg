@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 441 146" width="441" height="146" role="img" aria-labelledby="diagram-title diagram-desc" shape-rendering="geometricPrecision">
+  <title id="diagram-title">চিত্র-১: Logic Circuit</title>
+  <desc id="diagram-desc">A clean logic circuit following the reference photo layout. Inputs A and B feed the upper NOR gate; B and C feed the lower NOR gate. The two NOR outputs feed the NAND gate on the right, producing X = ((A + B)′(B + C)′)′ = A + B + C. Each gate has an output inversion bubble. The caption চিত্র-১ is at the lower left.</desc>
+
+  <style>
+    .terminal-label {
+      font-family: 'DejaVu Sans', Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      fill: #000000;
+      dominant-baseline: central;
+    }
+    .input-label {
+      text-anchor: end;
+    }
+    .output-label {
+      text-anchor: start;
+    }
+    .wire {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .gate {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2.2px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .junction {
+      fill: #000000;
+      stroke: none;
+    }
+    .figure-caption {
+      font-family: 'Noto Serif Bengali', 'Tiro Bangla', 'SolaimanLipi', 'Kalpurush', 'Vrinda', 'Bangla Sangam MN', serif;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #000000;
+      text-anchor: start;
+    }
+  </style>
+
+  <!-- Input labels, positioned as in the reference photo -->
+  <g id="inputs">
+    <text class="terminal-label input-label" x="33" y="20">A</text>
+    <text class="terminal-label input-label" x="31" y="45">B</text>
+    <text class="terminal-label input-label" x="29" y="97">C</text>
+  </g>
+
+  <!-- Connecting wires -->
+  <g id="wires">
+    <!-- A to the upper OR gate -->
+    <path class="wire" d="M 38 19 H 160"/>
+
+    <!-- B to the lower input of the upper OR gate -->
+    <path class="wire" d="M 37 45 H 159"/>
+
+    <!-- B branch down to the upper input of the lower OR gate -->
+    <path class="wire" d="M 100 45 V 79 H 185"/>
+
+    <!-- C to the lower input of the lower OR gate -->
+    <path class="wire" d="M 34 100 H 186"/>
+
+    <!-- Upper NOR output bubble to the upper NAND input -->
+    <path class="wire" d="M 200 34 H 283 V 58 H 310"/>
+
+    <!-- Lower NOR output bubble to the lower NAND input -->
+    <path class="wire" d="M 224 90 H 282 V 71 H 310"/>
+
+    <!-- NAND output bubble to X -->
+    <path class="wire" d="M 352 67 H 410"/>
+  </g>
+
+  <!-- Junction dot for the B branch -->
+  <g id="junctions">
+    <circle class="junction" cx="100" cy="45" r="3"/>
+  </g>
+
+  <!-- Standard logic-gate symbols in the reference-photo arrangement -->
+  <g id="gates">
+    <!-- Upper NOR gate: (A + B)′ -->
+    <path id="gate-nor-ab" class="gate" d="M 152 10 Q 181 10 190 33 Q 181 57 152 54 Q 174 32 152 10 Z"/>
+
+    <!-- Lower NOR gate: (B + C)′ -->
+    <path id="gate-nor-bc" class="gate" d="M 176 69 Q 202 69 214 90 Q 202 111 176 111 Q 202 90 176 69 Z"/>
+
+    <!-- Right NAND gate: ((A + B)′(B + C)′)′ = A + B + C -->
+    <path id="gate-nand-output" class="gate" d="M 310 50 H 325 C 333.975 50 341.25 57.275 341.25 66.25 C 341.25 75.225 333.975 82.5 325 82.5 H 310 Z"/>
+  </g>
+
+  <!-- Output inversion bubbles, matching the reference photo -->
+  <g id="inversion-bubbles" class="gate">
+    <circle id="bubble-upper-nor" cx="195" cy="33" r="5.5"/>
+    <circle id="bubble-lower-nor" cx="219.5" cy="91" r="5.5"/>
+    <circle id="bubble-output-nand" cx="347.5" cy="67" r="5.5"/>
+  </g>
+
+  <!-- Output label -->
+  <g id="output">
+    <text class="terminal-label output-label" x="416" y="69">X</text>
+  </g>
+
+  <!-- Figure caption at the lower left, as in the reference -->
+  <g id="caption">
+    <text class="figure-caption" x="113" y="127">চিত্র-১</text>
+  </g>
+</svg>
