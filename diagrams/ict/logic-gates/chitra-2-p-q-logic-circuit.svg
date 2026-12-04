@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="800" height="440" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+  <title id="title">চিত্র-২: P and Q logic circuit</title>
+  <desc id="desc">Inputs P and Q feed an XOR gate and an AND gate in parallel. Their outputs feed an OR gate to produce X, so X = (P XOR Q) OR (P AND Q) = P OR Q.</desc>
+  <style>
+    .wire,.gate { fill:none; stroke:#111; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+    .gate { stroke-width:3.2; }
+    .label { fill:#111; font-family:'Times New Roman','Liberation Serif',serif; font-size:23px; }
+    .caption { fill:#111; font-family:'Noto Serif Bengali','Tiro Bangla','SolaimanLipi','Kalpurush',serif; font-size:21px; font-weight:600; }
+  </style>
+
+  <!-- P and Q input wires, branching to the XOR and AND gates -->
+  <g id="input-wires" class="wire">
+    <path d="M49 42 H172"/>
+    <path d="M49 78 H172"/>
+    <!-- P branches to the lower AND input; it crosses Q without a junction dot. -->
+    <path d="M75 42 V146 H145"/>
+    <!-- Q branches down to the upper input of the AND gate. -->
+    <path d="M111 78 V119 H145"/>
+  </g>
+
+  <!-- XOR output routes to the upper OR input; AND output to the lower one -->
+  <g id="output-wires" class="wire">
+    <path d="M216 59 H238 V99 H279"/>
+    <path d="M194 132 H279"/>
+    <path d="M322 115 H350"/>
+  </g>
+
+  <!-- XOR gate (OR outline with the characteristic second input curve) -->
+  <g id="gates" class="gate">
+    <path id="xor-body" d="M160 20 Q194 20 216 59 Q194 98 160 98 Q185 59 160 20 Z"/>
+    <!-- Continuous, offset input-side arc is the defining XOR stroke. -->
+    <path id="xor-input-arc" d="M151 20 Q176 59 151 98"/>
+    <!-- AND gate -->
+    <path id="and-body" d="M145 105 H167 A27 27 0 0 1 167 159 H145 Z"/>
+    <!-- OR gate -->
+    <path id="or-body" d="M275 82 Q299 82 322 115 Q299 148 275 148 Q293 115 275 82 Z"/>
+  </g>
+
+  <!-- Input/output labels -->
+  <g id="labels" class="label">
+    <text x="39" y="49" text-anchor="end">P</text>
+    <text x="39" y="85" text-anchor="end">Q</text>
+    <text x="359" y="122">X</text>
+  </g>
+
+  <g id="caption" class="caption">
+    <text x="202" y="200" text-anchor="end">চিত্র</text>
+    <path d="M205 193 H211" fill="none" stroke="#111" stroke-width="1.5"/>
+    <text x="215" y="200">২</text>
+  </g>
+</svg>
