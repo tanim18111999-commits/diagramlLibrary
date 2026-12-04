@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 305" width="700" height="305" role="img" aria-labelledby="diagram-title diagram-desc" shape-rendering="geometricPrecision">
+  <title id="diagram-title">চিত্র-১: Logic Circuit with NAND gate P and NOR gate Q</title>
+  <desc id="diagram-desc">Logic circuit redrawn from the reference photo. Input A feeds the upper OR gate. Input B feeds the upper input of NAND gate P and also branches down through a NOT gate into the lower OR gate, whose other input is C. The lower OR output (B′+C) feeds the lower input of P, so P = (B·(B′+C))′ = (B·C)′. The output of P fans out to the lower input of the upper OR gate and to the lower input of NOR gate Q. The upper OR gate produces A+P, which feeds the upper input of Q. The output of Q is F = ((A+P)+P)′ = A′·B·C. Caption চিত্র-১ appears at the lower left.</desc>
+
+  <style>
+    .terminal-label {
+      font-family: 'Tinos', 'Times New Roman', 'Liberation Serif', serif;
+      font-size: 20px;
+      font-weight: 400;
+      fill: #000000;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .gate-label {
+      font-family: 'Tinos', 'Times New Roman', 'Liberation Serif', serif;
+      font-size: 18px;
+      font-weight: 400;
+      fill: #000000;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .wire {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .gate {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .junction {
+      fill: #000000;
+      stroke: none;
+    }
+    .figure-caption {
+      font-family: 'Noto Serif Bengali', 'SolaimanLipi', 'Kalpurush', 'Vrinda', serif;
+      font-size: 21px;
+      font-weight: 700;
+      fill: #000000;
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Input labels -->
+  <g id="inputs">
+    <text class="terminal-label" x="36" y="31">A</text>
+    <text class="terminal-label" x="19" y="127">B</text>
+    <text class="terminal-label" x="19" y="227">C</text>
+  </g>
+
+  <!-- Connecting wires -->
+  <g id="wires">
+    <!-- A to the upper input of the top OR gate -->
+    <path class="wire" d="M 50 31 H 401.6"/>
+
+    <!-- B to the upper input of NAND gate P -->
+    <path class="wire" d="M 33 127 H 285"/>
+
+    <!-- B branch down through the NOT gate -->
+    <path class="wire" d="M 57 127 V 187 H 78"/>
+
+    <!-- NOT output (B′) to the upper input of the lower OR gate -->
+    <path class="wire" d="M 107 187 H 160.6"/>
+
+    <!-- C to the lower input of the lower OR gate -->
+    <path class="wire" d="M 33 227 H 160.6"/>
+
+    <!-- Lower OR output (B′+C) up to the lower input of P -->
+    <path class="wire" d="M 210 207 H 257 V 157 H 285"/>
+
+    <!-- P output up to the lower input of the top OR gate -->
+    <path class="wire" d="M 327 142 H 377 V 65 H 401.6"/>
+
+    <!-- P output fan-out to the lower input of NOR gate Q -->
+    <path class="wire" d="M 377 119 H 566.8"/>
+
+    <!-- Top OR output (A+P) to the upper input of Q -->
+    <path class="wire" d="M 452 48 H 510 V 91 H 566.8"/>
+
+    <!-- Q output to F -->
+    <path class="wire" d="M 622 105 H 685"/>
+  </g>
+
+  <!-- Junction dots -->
+  <g id="junctions">
+    <circle class="junction" cx="57" cy="127" r="3"/>
+    <circle class="junction" cx="377" cy="119" r="3"/>
+  </g>
+
+  <!-- Logic gates -->
+  <g id="gates">
+    <!-- Top OR gate: A + P -->
+    <path id="gate-or-top" class="gate" d="M 390 14 Q 428.4 15.4 452 48 Q 428.4 80.6 390 82 Q 421 48 390 14 Z"/>
+
+    <!-- NAND gate P: (B·(B′+C))′ = (B·C)′ -->
+    <path id="gate-nand-p" class="gate" d="M 285 112 A 31 30 0 0 1 285 172 Z"/>
+
+    <!-- NOT gate: B′ -->
+    <path id="gate-not" class="gate" d="M 78 175 L 78 199 L 97 187 Z"/>
+
+    <!-- Lower OR gate: B′ + C -->
+    <path id="gate-or-bottom" class="gate" d="M 150 170 Q 187.2 171.5 210 207 Q 187.2 242.5 150 244 Q 180 207 150 170 Z"/>
+
+    <!-- NOR gate Q: ((A+P)+P)′ = A′·B·C -->
+    <path id="gate-nor-q" class="gate" d="M 555 70 Q 589.7 71.4 611 105 Q 589.7 138.6 555 140 Q 583 105 555 70 Z"/>
+  </g>
+
+  <!-- Output inversion bubbles -->
+  <g id="inversion-bubbles" class="gate">
+    <circle id="bubble-p" cx="321.5" cy="142" r="5.5"/>
+    <circle id="bubble-not" cx="102" cy="187" r="5"/>
+    <circle id="bubble-q" cx="616.5" cy="105" r="5.5"/>
+  </g>
+
+  <!-- Gate labels -->
+  <g id="gate-labels">
+    <text class="gate-label" x="298" y="142">P</text>
+    <text class="gate-label" x="582" y="105">Q</text>
+  </g>
+
+  <!-- Output label -->
+  <g id="output">
+    <text class="terminal-label" x="655" y="86">F</text>
+  </g>
+
+  <!-- Figure caption -->
+  <g id="caption">
+    <text class="figure-caption" x="157" y="289">চিত্র-১</text>
+  </g>
+</svg>
