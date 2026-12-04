@@ -88,14 +88,14 @@
     <path id="gate-nor-bc" class="gate" d="M 176 69 Q 202 69 214 90 Q 202 111 176 111 Q 202 90 176 69 Z"/>
 
     <!-- Right NAND gate: ((A + B)′(B + C)′)′ = A + B + C -->
-    <path id="gate-nand-output" class="gate" d="M 310 49 H 326 C 339 49 341 55 341 67 C 341 78 339 83 326 83 H 310 Z"/>
+    <path id="gate-nand-output" class="gate" d="M 310 50 H 325 C 333.975 50 341.25 57.275 341.25 66.25 C 341.25 75.225 333.975 82.5 325 82.5 H 310 Z"/>
   </g>
 
   <!-- Output inversion bubbles, matching the reference photo -->
   <g id="inversion-bubbles" class="gate">
     <circle id="bubble-upper-nor" cx="195" cy="33" r="5.5"/>
     <circle id="bubble-lower-nor" cx="219.5" cy="91" r="5.5"/>
-    <circle id="bubble-output-nand" cx="347" cy="67" r="5.5"/>
+    <circle id="bubble-output-nand" cx="347.5" cy="67" r="5.5"/>
   </g>
 
   <!-- Output label -->
