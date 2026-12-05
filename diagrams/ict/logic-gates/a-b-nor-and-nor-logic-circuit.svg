@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" role="img" aria-labelledby="diagram-title diagram-desc" shape-rendering="geometricPrecision">
+  <title id="diagram-title">Logic Circuit: NOR–AND–NOR (A, B inputs; F output)</title>
+  <desc id="diagram-desc">Logic diagram redrawn from the reference photo, with two NOR gates and one AND gate. Inputs A and B feed the upper NOR gate (labelled 1), producing (A + B)′. A and B also feed the AND gate below it, producing A·B. Both outputs feed the final NOR gate on the right, producing F = ((A + B)′ + A·B)′. The A branch runs down the far-left vertical to the lower AND input (crossing the B wire without a junction dot); the B branch runs down to the upper AND input. Junction dots mark the A and B tap-offs.</desc>
+
+  <style>
+    .wire {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .gate {
+      fill: none;
+      stroke: #000000;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .junction {
+      fill: #000000;
+      stroke: none;
+    }
+    .label {
+      fill: #000000;
+      font-family: "Times New Roman", "Liberation Serif", "DejaVu Serif", serif;
+      font-size: 26px;
+    }
+    .gate-label {
+      fill: #000000;
+      font-family: "Times New Roman", "Liberation Serif", "DejaVu Serif", serif;
+      font-size: 24px;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+  </style>
+
+  <!-- Input wires A and B, and their branches down to the AND gate -->
+  <g id="input-wires" class="wire">
+    <!-- A to upper input of top NOR gate (gate 1) -->
+    <path id="wire-a-nor1" d="M 60 50 H 295.5"/>
+    <!-- B to lower input of top NOR gate (gate 1) -->
+    <path id="wire-b-nor1" d="M 60 90 H 295.5"/>
+    <!-- A branch: down the far-left vertical, then right to lower AND input.
+         Crosses the B wire at (90, 90) with no junction dot. -->
+    <path id="wire-a-and" d="M 90 50 V 210 H 285"/>
+    <!-- B branch: down, then right to upper AND input -->
+    <path id="wire-b-and" d="M 140 90 V 170 H 285"/>
+  </g>
+
+  <!-- Wires between stages and final output -->
+  <g id="stage-wires" class="wire">
+    <!-- Top NOR output bubble stepping down to upper input of final NOR -->
+    <path id="wire-nor1-nor2" d="M 381 70 H 410 V 100 H 456.2"/>
+    <!-- AND output stepping up to lower input of final NOR -->
+    <path id="wire-and-nor2" d="M 325 190 H 380 V 140 H 456.2"/>
+    <!-- Final NOR output bubble to F -->
+    <path id="wire-nor2-f" d="M 541 120 H 600"/>
+  </g>
+
+  <!-- Junction dots at the A and B tap-offs -->
+  <g id="junctions" class="junction">
+    <circle id="dot-a" cx="90" cy="50" r="4"/>
+    <circle id="dot-b" cx="140" cy="90" r="4"/>
+  </g>
+
+  <!-- Logic gates -->
+  <g id="gates" class="gate">
+    <!-- Top NOR gate (gate 1): (A + B)′ -->
+    <path id="gate-nor-1" d="M 285 30 H 300 C 330 30 355 48 365 70 C 355 92 330 110 300 110 H 285 Q 313 70 285 30 Z"/>
+    <!-- Lower AND gate: A·B -->
+    <path id="gate-and" d="M 285 150 V 230 A 40 40 0 0 0 285 150 Z"/>
+    <!-- Final NOR gate: F = ((A + B)′ + A·B)′ -->
+    <path id="gate-nor-2" d="M 445 75 H 460 C 490 75 515 95 525 120 C 515 145 490 165 460 165 H 445 Q 473 120 445 75 Z"/>
+  </g>
+
+  <!-- Output inversion bubbles on the two NOR gates -->
+  <g id="inversion-bubbles" class="gate">
+    <circle id="bubble-nor-1" cx="373" cy="70" r="8"/>
+    <circle id="bubble-nor-2" cx="533" cy="120" r="8"/>
+  </g>
+
+  <!-- Labels -->
+  <g id="labels">
+    <text id="label-a" class="label" x="50" y="50" text-anchor="end" dominant-baseline="central">A</text>
+    <text id="label-b" class="label" x="50" y="90" text-anchor="end" dominant-baseline="central">B</text>
+    <text id="label-f" class="label" x="566" y="100" text-anchor="middle">F</text>
+    <text id="gate1-label" class="gate-label" x="340" y="71">1</text>
+  </g>
+</svg>
